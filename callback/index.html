@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+</head>
+<body>
+  <h2>Authenticating with Spotify...</h2>
+  <script>
+    const hash = window.location.hash.substring(1);
+    const params = new URLSearchParams(hash);
+    const token = params.get("access_token");
+
+    if (token) {
+      localStorage.setItem("spotify_access_token", token);
+      window.location.href = "/index.html"; // Go back to main UI
+    } else {
+      document.body.innerHTML = "<h3>Failed to authenticate.</h3>";
+    }
+  </script>
+</body>
+</html>
